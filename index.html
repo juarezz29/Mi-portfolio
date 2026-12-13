@@ -67,11 +67,28 @@
         <div class="orbit orbit-inner" aria-hidden="true"></div>
         <div class="visual-cross cross-one" aria-hidden="true">+</div>
         <div class="visual-cross cross-two" aria-hidden="true">+</div>
-        <div class="profile-card">
-          <div class="card-topline"><span>PERFIL / 001</span><span class="card-live"><i></i> EN LÍNEA</span></div>
-          <div class="card-monogram" aria-hidden="true"><span>T</span><span>N</span></div>
-          <p class="card-caption">Una mirada integral<br>para mejores productos.</p>
-          <div class="card-footer"><span>CALIDAD</span><span class="card-footer-mark">✳</span><span>CREACIÓN</span></div>
+        <div class="profile-card" tabindex="0" role="group" aria-label="Tarjeta 3D interactiva. Mantené apretado y arrastrá para girarla. También podés usar las flechas del teclado; Inicio vuelve al frente.">
+          <div class="profile-card-inner">
+            <div class="profile-card-face profile-card-front">
+              <div class="card-topline"><span>PERFIL / 001</span><span class="card-live"><i></i> EN LÍNEA</span></div>
+              <div class="portrait-stage" role="img" aria-label="Retrato de Azul. Mové el cursor sobre la imagen para cambiar de vista.">
+                <div class="portrait-binary" aria-hidden="true">01001010 10110101 00101101<br>11001010 01010110 10100101<br>01101001 11010010 00101101<br>10100101 01001010 11001010<br>00101101 01101001 10110101</div>
+                <img class="portrait-view is-active" data-view="front" src="assets/images/azul-front.png" alt="" draggable="false">
+                <img class="portrait-view" data-view="right" src="assets/images/azul-profile-right.png" alt="" draggable="false">
+                <img class="portrait-view" data-view="back" src="assets/images/azul-back.png" alt="" draggable="false">
+                <img class="portrait-view portrait-view-mirrored" data-view="left" src="assets/images/azul-profile-left.png" alt="" draggable="false">
+              </div>
+              <p class="card-caption">Una mirada integral<br>para mejores productos.</p>
+              <div class="card-footer"><span>CALIDAD</span><span class="card-footer-mark">✳</span><span>CREACIÓN</span></div>
+            </div>
+            <div class="profile-card-face profile-card-back" aria-hidden="true">
+              <div class="portrait-stage portrait-stage-back">
+                <div class="portrait-binary" aria-hidden="true">01001010 10110101 00101101<br>11001010 01010110 10100101<br>01101001 11010010 00101101<br>10100101 01001010 11001010<br>00101101 01101001 10110101</div>
+                <img class="portrait-view is-active" src="assets/images/azul-back.png" alt="" draggable="false">
+              </div>
+              <div class="back-content"><span>AZUL / 001</span><i>VISTA POSTERIOR</i></div>
+            </div>
+          </div>
         </div>
         <span class="visual-index">01 <span>/</span> 03</span>
       </aside>

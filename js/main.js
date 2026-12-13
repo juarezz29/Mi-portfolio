@@ -16,6 +16,107 @@ if (menuButton && siteNav) {
   });
 }
 
+// Permite girar la tarjeta del perfil con arrastre o con las flechas del teclado.
+const profileCard = document.querySelector(".profile-card");
+
+if (profileCard) {
+  const cardInner = profileCard.querySelector(".profile-card-inner");
+  const portraitStage = profileCard.querySelector(".portrait-stage");
+  const portraitViews = profileCard.querySelectorAll(".profile-card-front .portrait-view");
+  let rotationX = 0;
+  let rotationY = 0;
+  let dragStart = null;
+
+  function viewForAngle(angle) {
+    const normalizedAngle = ((angle % 360) + 360) % 360;
+    if (normalizedAngle < 45 || normalizedAngle >= 315) return "front";
+    if (normalizedAngle < 135) return "right";
+    if (normalizedAngle < 225) return "back";
+    return "left";
+  }
+
+  function showPortraitView(view) {
+    portraitViews.forEach((image) => {
+      image.classList.toggle("is-active", image.dataset.view === view);
+    });
+  }
+
+  function setCardRotation() {
+    cardInner.style.setProperty("--card-rotate-x", `${rotationX}deg`);
+    cardInner.style.setProperty("--card-rotate-y", `${rotationY}deg`);
+    showPortraitView(viewForAngle(rotationY));
+  }
+
+  portraitStage.addEventListener("pointermove", (event) => {
+    if (dragStart || event.pointerType !== "mouse") return;
+
+    const bounds = portraitStage.getBoundingClientRect();
+    const horizontalPosition = (event.clientX - bounds.left) / bounds.width;
+    const verticalPosition = (event.clientY - bounds.top) / bounds.height;
+    const viewAngle = (horizontalPosition - 0.5) * 360;
+
+    // El cursor selecciona la vista; la tarjeta acompaña con una inclinación sutil.
+    showPortraitView(viewForAngle(viewAngle));
+    cardInner.style.setProperty("--card-rotate-y", `${(horizontalPosition - 0.5) * 26}deg`);
+    cardInner.style.setProperty("--card-rotate-x", `${(0.5 - verticalPosition) * 10}deg`);
+  });
+
+  portraitStage.addEventListener("pointerleave", () => {
+    if (dragStart) return;
+    rotationX = 0;
+    rotationY = 0;
+    setCardRotation();
+  });
+
+  profileCard.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+
+    dragStart = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      rotationX,
+      rotationY,
+    };
+    profileCard.classList.add("is-dragging");
+    profileCard.setPointerCapture(event.pointerId);
+  });
+
+  profileCard.addEventListener("pointermove", (event) => {
+    if (!dragStart || event.pointerId !== dragStart.pointerId) return;
+
+    rotationY = dragStart.rotationY + (event.clientX - dragStart.x) * 0.8;
+    rotationX = Math.max(-65, Math.min(65, dragStart.rotationX - (event.clientY - dragStart.y) * 0.45));
+    setCardRotation();
+  });
+
+  function finishCardDrag(event) {
+    if (!dragStart || event.pointerId !== dragStart.pointerId) return;
+    dragStart = null;
+    profileCard.classList.remove("is-dragging");
+  }
+
+  profileCard.addEventListener("pointerup", finishCardDrag);
+  profileCard.addEventListener("pointercancel", finishCardDrag);
+  profileCard.addEventListener("lostpointercapture", finishCardDrag);
+
+  profileCard.addEventListener("keydown", (event) => {
+    const step = event.shiftKey ? 30 : 12;
+
+    if (event.key === "ArrowLeft") rotationY -= step;
+    else if (event.key === "ArrowRight") rotationY += step;
+    else if (event.key === "ArrowUp") rotationX = Math.max(-65, rotationX - step);
+    else if (event.key === "ArrowDown") rotationX = Math.min(65, rotationX + step);
+    else if (event.key === "Home") {
+      rotationX = 0;
+      rotationY = 0;
+    } else return;
+
+    event.preventDefault();
+    setCardRotation();
+  });
+}
+
 // Dibuja olas de dígitos binarios y una pequeña órbita al hacer clic en un espacio vacío.
 const codeCanvas = document.querySelector(".code-wave");
 const codeContext = codeCanvas?.getContext("2d");
