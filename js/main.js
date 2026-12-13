@@ -83,21 +83,29 @@ if (codeCanvas && codeContext) {
     for (let index = clickBursts.length - 1; index >= 0; index -= 1) {
       const burst = clickBursts[index];
       const age = time - burst.startedAt;
-      const progress = age / burst.duration;
-      if (progress >= 1) {
+      if (burst.particles.every((particle) => age >= particle.life)) {
         clickBursts.splice(index, 1);
         continue;
       }
 
-      const spread = Math.min(age / 300, 1);
-      const fade = 1 - progress;
-      for (let digitIndex = 0; digitIndex < burst.digits.length; digitIndex += 1) {
-        const angle = (digitIndex / burst.digits.length) * Math.PI * 2 + burst.rotation + age * 0.0018;
-        const radius = 12 + spread * 88 + Math.sin(age * 0.008 + digitIndex) * 7;
-        const x = burst.x + Math.cos(angle) * radius;
-        const y = burst.y + Math.sin(angle) * radius;
-        codeContext.fillStyle = `rgba(128, 229, 255, ${fade * 0.95})`;
-        codeContext.fillText(burst.digits[digitIndex], x, y);
+      for (const particle of burst.particles) {
+        const progress = age / particle.life;
+        if (progress >= 1) continue;
+
+        const x = burst.x + particle.velocityX * age + Math.sin(age * 0.005 + particle.phase) * 3;
+        const y = burst.y + particle.velocityY * age + 0.5 * particle.gravity * age ** 2;
+        const fade = 1 - progress;
+
+        codeContext.save();
+        codeContext.translate(x, y);
+        codeContext.rotate(particle.rotation + age * particle.spin * 0.001);
+        codeContext.scale(0.8, 1.25);
+        codeContext.font = `${particle.size}px "DM Mono", monospace`;
+        codeContext.fillStyle = `rgba(142, 235, 255, ${fade * 0.95})`;
+        codeContext.shadowColor = `rgba(90, 204, 255, ${fade * 0.75})`;
+        codeContext.shadowBlur = 7;
+        codeContext.fillText(particle.digit, 0, 0);
+        codeContext.restore();
       }
     }
   }
@@ -117,9 +125,17 @@ if (codeCanvas && codeContext) {
       x: event.clientX,
       y: event.clientY,
       startedAt: performance.now(),
-      duration: 1500,
-      rotation: Math.random() * Math.PI * 2,
-      digits: Array.from({ length: 32 }, () => Math.random() < 0.5 ? "0" : "1"),
+      particles: Array.from({ length: 26 }, () => ({
+        digit: Math.random() < 0.5 ? "0" : "1",
+        velocityX: (Math.random() - 0.5) * 0.24,
+        velocityY: -0.08 - Math.random() * 0.24,
+        gravity: 0.00032 + Math.random() * 0.00016,
+        size: 8 + Math.random() * 5,
+        rotation: (Math.random() - 0.5) * 0.5,
+        spin: (Math.random() - 0.5) * 0.8,
+        phase: Math.random() * Math.PI * 2,
+        life: 1100 + Math.random() * 650,
+      })),
     });
     if (clickBursts.length > 6) clickBursts.shift();
   });
