@@ -1,4 +1,40 @@
-﻿const menuButton = document.querySelector(".menu-toggle");
+﻿const themeToggle = document.querySelector(".theme-toggle");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+
+function applyTheme(theme) {
+  const isLight = theme === "light";
+  document.documentElement.dataset.theme = theme;
+  themeMeta?.setAttribute("content", isLight ? "#f5efe6" : "#090a12");
+
+  if (themeToggle) {
+    themeToggle.setAttribute("aria-pressed", String(isLight));
+    themeToggle.setAttribute("aria-label", isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
+    themeToggle.setAttribute("title", isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
+  }
+}
+
+let savedTheme = "dark";
+
+try {
+  savedTheme = localStorage.getItem("portfolio-theme") === "light" ? "light" : "dark";
+} catch {
+  savedTheme = "dark";
+}
+
+applyTheme(savedTheme);
+
+themeToggle?.addEventListener("click", () => {
+  const nextTheme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  applyTheme(nextTheme);
+
+  try {
+    localStorage.setItem("portfolio-theme", nextTheme);
+  } catch {
+    // El cambio de tema sigue funcionando aunque el almacenamiento no esté disponible.
+  }
+});
+
+const menuButton = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector("#site-nav");
 
 if (menuButton && siteNav) {
@@ -132,6 +168,14 @@ if (codeCanvas && codeContext) {
   let canvasHeight = 0;
   let animationFrame;
 
+  function codeColors() {
+    const isLightTheme = document.documentElement.dataset.theme === "light";
+
+    return isLightTheme
+      ? ["rgba(69, 50, 43, 0.82)", "rgba(35, 88, 112, 0.68)", "rgba(105, 63, 82, 0.58)"]
+      : ["rgba(118, 231, 255, 0.65)", "rgba(37, 157, 229, 0.65)", "rgba(29, 91, 177, 0.65)"];
+  }
+
   function resizeCodeWave() {
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     canvasWidth = codeCanvas.clientWidth;
@@ -153,6 +197,7 @@ if (codeCanvas && codeContext) {
     codeContext.clearRect(0, 0, canvasWidth, canvasHeight);
     codeContext.font = `${fontSize}px "DM Mono", monospace`;
     codeContext.textBaseline = "middle";
+    const [brightColor, mediumColor, dimColor] = codeColors();
     const scrollPhase = reduceMotion ? 0 : window.scrollY * 0.02;
     const drift = reduceMotion ? 0 : time * 0.00035;
 
@@ -168,14 +213,13 @@ if (codeCanvas && codeContext) {
         const bendY = Math.sin(x * 0.007 - scrollPhase + drift) * 22
           + Math.cos(y * 0.009 + x * 0.003 + scrollPhase) * 13;
         const digit = binaryGrid[row][column];
-        const alpha = 0.15 + brightness * 0.65;
 
         if (brightness > 0.76) {
-          codeContext.fillStyle = `rgba(118, 231, 255, ${alpha})`;
+          codeContext.fillStyle = brightColor;
         } else if (brightness > 0.48) {
-          codeContext.fillStyle = `rgba(37, 157, 229, ${alpha})`;
+          codeContext.fillStyle = mediumColor;
         } else {
-          codeContext.fillStyle = `rgba(29, 91, 177, ${alpha})`;
+          codeContext.fillStyle = dimColor;
         }
         codeContext.fillText(digit, x + bendX, y + bendY);
       }
@@ -218,6 +262,10 @@ if (codeCanvas && codeContext) {
 
   resizeCodeWave();
   if (!reduceMotion) animationFrame = window.requestAnimationFrame(animateCodeWave);
+  new MutationObserver(() => drawCodeWave(performance.now())).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
   window.addEventListener("pointerdown", (event) => {
     if (reduceMotion || !(event.target instanceof Element)) return;
     if (event.target.closest("a, button, h1, h2, h3, p, article, .profile-card, .specialty-list")) return;

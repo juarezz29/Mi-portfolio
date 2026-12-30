@@ -17,10 +17,10 @@
   <canvas class="code-wave" aria-hidden="true"></canvas>
 
   <header class="site-header">
-    <a class="brand" href="#inicio" aria-label="Azul, inicio">
+    <button class="brand theme-toggle" type="button" aria-label="Cambiar a modo claro" aria-pressed="false" title="Cambiar tema">
       <span class="brand-mark" aria-hidden="true">AZ</span>
       <span class="brand-name">Azul <span class="brand-period">.</span></span>
-    </a>
+    </button>
 
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="menu-toggle-label">Menú</span>
@@ -31,6 +31,9 @@
       <a class="nav-link is-active" href="#inicio">Inicio</a>
       <a class="nav-link" href="#sobre-mi">Sobre mí</a>
       <a class="nav-link" href="#especialidades">Especialidades</a>
+      <a class="nav-link" href="#tecnologias">Tecnologías</a>
+      <a class="nav-link" href="#trayectoria">Trayectoria</a>
+      <a class="nav-link" href="#contacto">Contacto</a>
     </nav>
 
     <a class="header-note" href="#sobre-mi"><span class="status-dot" aria-hidden="true"></span> Disponible para nuevos desafíos</a>
@@ -90,21 +93,190 @@
             </div>
           </div>
         </div>
-        <span class="visual-index">01 <span>/</span> 03</span>
       </aside>
 
-      <a class="scroll-cue" href="#especialidades"><span class="scroll-line" aria-hidden="true"></span> DESLIZÁ PARA EXPLORAR</a>
     </section>
 
     <section class="about" id="sobre-mi" aria-labelledby="about-title">
       <p class="eyebrow"><span class="eyebrow-line"></span> 02 / SOBRE MÍ</p>
-      <h2 id="about-title">Sobre mí</h2>
-      <div class="about-copy">
-        <p><span>Soy una profesional de IT con experiencia en Quality Assurance y testing manual, que está desarrollando y fortaleciendo su perfil en QA Automation.</span></p>
-        <p><span>Cuento con experiencia en pruebas funcionales, análisis de requerimientos, diseño y ejecución de casos de prueba, identificación de errores y seguimiento de incidencias. En automatización, tengo conocimientos prácticos trabajando con Java, Python, Selenium WebDriver, Playwright, Gherkin y Cucumber, que continúo profundizando a través de la práctica y proyectos propios.</span></p>
-        <p><span>Mi formación en Desarrollo Web Full Stack y Programación en la UTN me brinda una base técnica que complementa mi perfil y me permite comprender mejor el funcionamiento de las aplicaciones.</span></p>
-        <p><span>También me interesa el testing de APIs, las bases de datos y la exploración de nuevas tecnologías, incluyendo herramientas y agentes que pueden aportar valor a los procesos de QA.</span></p>
-        <p><span>Me motiva seguir aprendiendo, automatizar procesos, resolver problemas y encontrar formas de mejorar la calidad del software.</span></p>
+      <div class="about-heading">
+        <h2 id="about-title">Calidad, código y mejora continua.</h2>
+        <p>Profesional de IT con base en QA y un perfil que crece hacia la automatización.</p>
+      </div>
+      <div class="about-focus-grid">
+        <article class="about-focus-card">
+          <span class="focus-icon" aria-hidden="true">◉</span>
+          <h3>QA y testing</h3>
+          <p>Experiencia en pruebas funcionales, análisis de requerimientos, diseño y ejecución de casos de prueba, e identificación y seguimiento de incidencias.</p>
+        </article>
+        <article class="about-focus-card">
+          <span class="focus-icon" aria-hidden="true">⌘</span>
+          <h3>Automatización</h3>
+          <p>Conocimientos prácticos en Java, Python, Selenium WebDriver, Playwright y Gherkin, que continúo profundizando mediante proyectos propios.</p>
+        </article>
+        <article class="about-focus-card">
+          <span class="focus-icon" aria-hidden="true">⌁</span>
+          <h3>Base técnica</h3>
+          <p>Diplomatura en Desarrollo Web Full Stack y formación en Programación en la UTN, que complementa mi comprensión técnica del funcionamiento de las aplicaciones.</p>
+        </article>
+        <article class="about-focus-card">
+          <span class="focus-icon" aria-hidden="true">✦</span>
+          <h3>Mejora continua</h3>
+          <p>Interés en testing de APIs, bases de datos y nuevas tecnologías que aporten valor a los procesos de QA. Me motiva resolver problemas y automatizar procesos.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="technologies" id="tecnologias" aria-labelledby="technologies-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> 03 / TECNOLOGÍAS</p>
+      <div class="technologies-heading">
+        <h2 id="technologies-title">Herramientas que convierten calidad en confianza.</h2>
+        <p>Stack seleccionado para probar, automatizar, analizar y mejorar productos digitales.</p>
+      </div>
+
+      <div class="technology-grid">
+        <article class="technology-group">
+          <span class="technology-number">01</span>
+          <h3>QA &amp; Automatización</h3>
+          <div class="technology-tags" aria-label="Tecnologías de QA y automatización">
+            <span>Selenium</span>
+            <span>Playwright</span>
+            <span>Gherkin</span>
+            <span>JUnit</span>
+            <span>TestNG</span>
+          </div>
+        </article>
+
+        <article class="technology-group">
+          <span class="technology-number">02</span>
+          <h3>Lenguajes</h3>
+          <div class="technology-tags" aria-label="Lenguajes">
+            <span>Java</span>
+            <span>Python</span>
+            <span>JavaScript</span>
+            <span>TypeScript</span>
+            <span>HTML</span>
+            <span>CSS</span>
+            <span>PHP</span>
+            <span>React</span>
+          </div>
+        </article>
+
+        <article class="technology-group">
+          <span class="technology-number">03</span>
+          <h3>APIs &amp; Datos</h3>
+          <div class="technology-tags" aria-label="Tecnologías de APIs y datos">
+            <span>Postman</span>
+            <span>API REST</span>
+            <span>SQL</span>
+            <span>MySQL</span>
+            <span>Supabase</span>
+          </div>
+        </article>
+
+        <article class="technology-group">
+          <span class="technology-number">04</span>
+          <h3>Flujo de trabajo</h3>
+          <div class="technology-tags" aria-label="Herramientas de flujo de trabajo">
+            <span>Git</span>
+            <span>GitHub</span>
+            <span>IntelliJ IDEA</span>
+            <span>VS Code</span>
+            <span>Eclipse</span>
+            <span>Maven</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="journey" id="trayectoria" aria-labelledby="journey-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> 04 / EXPERIENCIA Y FORMACIÓN</p>
+      <div class="journey-heading">
+        <h2 id="journey-title">Una trayectoria entre calidad y tecnología.</h2>
+        <p>Experiencia práctica en QA, automatización y formación técnica aplicada al desarrollo de productos digitales.</p>
+      </div>
+
+      <div class="journey-list">
+        <article class="journey-item journey-current">
+          <div class="journey-marker" aria-hidden="true">ACTUAL</div>
+          <div class="journey-content">
+            <div class="journey-meta"><span>EXPERIENCIA ACTUAL</span><i>AGO. 2024 — ACTUALIDAD</i></div>
+            <h3>Q Junior · NTT DATA Europe &amp; Latam</h3>
+            <p>Trabajo remoto en Argentina. Calidad de software, Jira y habilidades relacionadas con testing y aseguramiento de calidad.</p>
+          </div>
+        </article>
+
+        <div class="journey-previous">
+          <p class="journey-previous-label">Experiencia anterior</p>
+          <div class="journey-previous-grid">
+            <article class="journey-content journey-previous-card">
+              <div class="journey-meta"><span>FREELANCE</span><i>MAY. — JUL. 2024</i></div>
+              <h3>Administrador de servicio técnico</h3>
+              <p>Gestión de clientes, datos, registros, servicios e inventarios.</p>
+            </article>
+            <article class="journey-content journey-previous-card">
+              <div class="journey-meta"><span>MERCADO LIBRE</span><i>FEB. — ABR. 2024</i></div>
+              <h3>Analista de E-commerce</h3>
+              <p>Proyecto con Matrice Consulting: revisión y mejora de listados de productos.</p>
+            </article>
+            <article class="journey-content journey-previous-card">
+              <div class="journey-meta"><span>CALL CENTER</span><i>AGO. 2017 — ENE. 2021</i></div>
+              <h3>Atención al cliente</h3>
+              <p>Servicio al cliente en modalidad híbrida en Buenos Aires.</p>
+            </article>
+          </div>
+        </div>
+
+        <article class="journey-item journey-education-item">
+          <div class="journey-marker" aria-hidden="true">FORMACIÓN</div>
+          <div class="journey-content">
+            <div class="journey-meta"><span>FORMACIÓN Y CERTIFICACIONES</span><i>ACTUALIZACIÓN CONTINUA</i></div>
+            <h3>Formación técnica y profesional</h3>
+            <ul class="journey-education">
+              <li><span class="education-status">☐ En curso</span><span>Tecnicatura en Programación — UTN</span></li>
+              <li><span class="education-status is-complete">☑ Completada</span><span>Diplomatura en Desarrollo Web Full Stack — UTN</span></li>
+              <li><span class="education-status is-complete">☑ Completada</span><span>Testing Automation — Talento Tech</span></li>
+              <li><span class="education-status is-complete">☑ Completada</span><span>Master en SQL Server y SQL Server: Programación avanzada — Udemy</span></li>
+              <li><span class="education-status is-complete">☑ Completada</span><span>Programación Frontend &amp; Backend — Potrero Digital</span></li>
+              <li><span class="education-status is-complete">☑ Completada</span><span>Ciberseguridad — Fundación Telefónica</span></li>
+              <li><span class="education-status is-complete">☑ Completada</span><span>Inteligencia artificial — OpenAI, Anthropic y Google Cloud</span></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <p class="eyebrow"><span class="eyebrow-line"></span> 05 / CONTACTO</p>
+      <div class="contact-panel">
+        <div class="contact-copy">
+          <h2 id="contact-title">¿Creamos algo mejor juntos?</h2>
+          <p>Estoy abierta a nuevos desafíos en QA, automatización y tecnología. Conversemos sobre cómo puedo aportar valor a tu equipo.</p>
+          <a class="button button-primary" href="mailto:juuaareezz29@gmail.com">Escribime <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="contact-links" aria-label="Enlaces de contacto">
+          <a href="mailto:juuaareezz29@gmail.com">
+            <span>Email</span>
+            <strong>juuaareezz29@gmail.com</strong>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://www.linkedin.com/in/sheilajuarez/" target="_blank" rel="noopener noreferrer">
+            <span>LinkedIn</span>
+            <strong>/in/sheilajuarez</strong>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://github.com/juarezz29" target="_blank" rel="noopener noreferrer">
+            <span>GitHub</span>
+            <strong>juarezz29</strong>
+            <i aria-hidden="true">↗</i>
+          </a>
+          <a href="https://drive.google.com/file/d/1Z3-yEahbummo4wVCcW4VDcaLPG09ZvEx/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">
+            <span>Currículum</span>
+            <strong>Ver CV</strong>
+            <i aria-hidden="true">↗</i>
+          </a>
+        </div>
       </div>
     </section>
   </main>
